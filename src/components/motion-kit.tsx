@@ -87,8 +87,8 @@ export function PillButton({ href, children, variant = "solid", download, onClic
         className={cn(
           "group flex w-full items-center justify-center gap-3 rounded-full px-9 py-5 eyebrow transition-all duration-500 sm:w-auto",
           variant === "solid"
-            ? "bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--glow-ember)]"
-            : "border text-foreground hover:border-ember hover:text-ember",
+            ? "bg-brand-gradient text-primary-foreground shadow-[var(--glow-ember)] hover:-translate-y-0.5 hover:shadow-[var(--glow-ember)]"
+            : "border border-border bg-card text-foreground shadow-[var(--shadow-soft)] hover:border-primary hover:text-primary",
         )}
       >
         {children}

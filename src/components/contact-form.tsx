@@ -43,14 +43,14 @@ export function ContactForm() {
     }
   }
 
-  const field = "w-full border-b bg-transparent py-4 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ember";
+  const field = "w-full rounded-2xl border border-input bg-background/70 px-5 py-4 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15";
   const fields: { name: keyof Fields; label: string; type?: string }[] = [
     { name: "name", label: "Name" },
     { name: "email", label: "Email", type: "email" },
     { name: "subject", label: "Subject" },
   ];
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
       {fields.map((f) => (
         <div key={f.name}>
           <label htmlFor={f.name} className="sr-only">{f.label}</label>
@@ -63,7 +63,7 @@ export function ContactForm() {
         <textarea id="message" name="message" rows={4} placeholder="Message" className={`${field} resize-none`} aria-invalid={!!errors.message} />
         {errors.message && <p className="mt-2 text-sm text-destructive">{errors.message}</p>}
       </div>
-      <button type="submit" disabled={status === "loading"} className="group mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-secondary px-9 py-5 eyebrow text-foreground transition-all duration-500 hover:bg-primary hover:text-primary-foreground disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={status === "loading"} className="group mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-brand-gradient px-9 py-5 eyebrow text-primary-foreground shadow-[var(--glow-ember)] transition-all duration-500 hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto">
         {status === "loading" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : status === "success" ? <><Check className="h-4 w-4" /> Sent</> : <>Send Message <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" /></>}
       </button>
       <p role="status" className="text-sm text-muted-foreground">

@@ -1,7 +1,6 @@
 import { motion, useMotionValue, useScroll, useSpring, useTransform, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail, ArrowUp } from "lucide-react";
-const heroSmoke = "/images/hero-smoke.jpg";
 const bugzenImg = "/images/bugzen.jpg";
 const portraitImg = "/images/profile.jpg";
 import { profile, stats, skills, projects } from "@/lib/profile";
@@ -19,26 +18,39 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28"
+      className="relative flex min-h-[min(100svh,64rem)] items-center overflow-hidden pt-24 md:pt-28"
       onMouseMove={(e) => { mx.set(e.clientX / window.innerWidth - 0.5); my.set(e.clientY / window.innerHeight - 0.5); }}
     >
-      <motion.img src={heroSmoke} alt="" aria-hidden width={1600} height={1008} style={{ x: px, y: py }} className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-[75%_center] opacity-80" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />
-      <motion.div style={{ opacity: fade }} className={`${wrap} relative w-full`}>
-        <Reveal><p className="eyebrow max-w-xs leading-loose text-muted-foreground md:max-w-none">{profile.role}</p></Reveal>
-        <h1 className="display mt-8 text-[18vw] uppercase md:text-[11rem]">
-          <SplitText text="E Govinthan" delay={0.2} />
-        </h1>
-        <Reveal delay={0.6}>
-          <p className="mt-10 max-w-xl text-xl leading-relaxed text-muted-foreground md:text-2xl">
-            Building intelligent products, modern web experiences and solutions that solve real problems.
-          </p>
-        </Reveal>
-        <Reveal delay={0.8} className="mt-12 flex flex-col gap-4 sm:flex-row">
-          <PillButton href="#projects">Explore My Work <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" /></PillButton>
-          <PillButton href={profile.resume} variant="ghost" download="Ajith_Kumar_Resume.pdf">Download Resume <Download className="h-4 w-4" /></PillButton>
-        </Reveal>
-      </motion.div>
+      <div className="pointer-events-none absolute -right-24 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-accent/70 blur-3xl" />
+      <div className="pointer-events-none absolute left-0 top-24 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
+      <div className={`${wrap} relative grid w-full items-center gap-12 pb-16 pt-8 md:grid-cols-[1.1fr_0.9fr] md:gap-8 md:py-0`}>
+        <motion.div style={{ opacity: fade }} className="relative z-10">
+          <Reveal><p className="display text-3xl text-primary sm:text-4xl">Hello, I’m</p></Reveal>
+          <h1 className="display mt-4 text-[13vw] uppercase md:text-[8vw] xl:text-[6rem]">
+            <SplitText text="E Govinthan" delay={0.2} />
+          </h1>
+          <Reveal delay={0.4}><p className="eyebrow mt-6 max-w-lg leading-loose text-muted-foreground">{profile.role}</p></Reveal>
+          <Reveal delay={0.55}>
+            <p className="mt-7 max-w-xl text-xl leading-relaxed text-muted-foreground md:text-2xl">
+              Building intelligent products, modern web experiences and solutions that solve real problems.
+            </p>
+          </Reveal>
+          <Reveal delay={0.7} className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <PillButton href="#projects">Explore My Work <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" /></PillButton>
+            <PillButton href={profile.resume} variant="ghost" download="Ajith_Kumar_Resume.pdf">Download Resume <Download className="h-4 w-4" /></PillButton>
+          </Reveal>
+        </motion.div>
+        <div className="relative z-0 mx-auto mt-1 w-full max-w-[21rem] md:ml-auto md:mt-0 md:max-w-[27rem]">
+          <div className="absolute -inset-5 rotate-3 rounded-[2.5rem] bg-brand-gradient opacity-15 blur-md" />
+          <div className="absolute -inset-3 -rotate-3 rounded-[2.5rem] border border-primary/15 bg-accent/60" />
+          <motion.div style={{ x: px, y: py }} className="relative overflow-hidden rounded-[2rem] border-[8px] border-card shadow-[var(--glow-ember)]">
+            <img src={portraitImg} alt="Portrait of E Govinthan" fetchPriority="high" width={940} height={930} className="aspect-[4/4.5] w-full object-cover" />
+          </motion.div>
+          <div className="absolute -bottom-4 right-2 rounded-full border border-border bg-card px-5 py-3 shadow-[var(--shadow-soft)]">
+            <span className="eyebrow text-primary">Computer Science</span>
+          </div>
+        </div>
+      </div>
       <a href="#about" aria-label="Scroll to about" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
         <span className="eyebrow text-[0.6rem] text-muted-foreground">Scroll</span>
         <motion.span animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }}><ArrowDown className="h-4 w-4 text-ember" /></motion.span>
@@ -51,7 +63,7 @@ function Marquee() {
   const words = ["Developer", "Problem Solver", "AI Enthusiast", "Full-Stack", "Product Builder", "Creative Technologist"];
   const row = [...words, ...words];
   return (
-    <div className="overflow-hidden border-y py-6" aria-hidden>
+    <div className="overflow-hidden border-y bg-secondary/55 py-6" aria-hidden>
       <div className="flex w-max animate-marquee gap-12">
         {[...row, ...row].map((w, i) => (
           <span key={i} className="display flex items-center gap-12 text-4xl uppercase md:text-6xl">
@@ -76,7 +88,7 @@ export function About() {
           </div>
           <Reveal delay={0.2} className="md:col-span-4">
             <h3 className="display text-4xl uppercase text-foreground md:text-5xl">E Govinthan</h3>
-            <div className="relative mt-6 overflow-hidden rounded-sm border shadow-[var(--glow-ember)]">
+            <div className="relative mt-6 overflow-hidden rounded-3xl border border-border shadow-[var(--glow-ember)]">
               <img src={portraitImg} alt="Portrait of E Govinthan" loading="lazy" width={944} height={944} className="aspect-square w-full object-cover" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
             </div>
@@ -88,10 +100,10 @@ export function About() {
             </ul>
           </Reveal>
         </div>
-        <div className="mt-24 grid grid-cols-2 border-t md:grid-cols-4">
+        <div className="mt-24 grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] md:grid-cols-4">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.1} className="border-b border-r p-6 md:p-8 [&:nth-child(2n)]:border-r-0 md:[&:nth-child(2n)]:border-r md:[&:nth-child(4n)]:border-r-0">
-              <p className="display text-5xl text-foreground md:text-7xl">{s.value}</p>
+            <Reveal key={s.label} delay={i * 0.1} className="border-b border-r border-border p-6 md:p-8 [&:nth-child(2n)]:border-r-0 md:[&:nth-child(2n)]:border-r md:[&:nth-child(4n)]:border-r-0">
+              <p className="display text-5xl text-primary md:text-7xl">{s.value}</p>
               <p className="eyebrow mt-4 text-[0.65rem] leading-relaxed text-muted-foreground">{s.label}</p>
             </Reveal>
           ))}
@@ -107,7 +119,7 @@ export function Skills() {
       <SectionHeading index="02" label="Stack" title="TOOLS I BUILD WITH" />
       <div className="mt-16">
         {skills.map((g, gi) => (
-          <Reveal key={g.group} delay={gi * 0.05} className="group grid gap-4 border-b py-8 md:grid-cols-12 md:py-10">
+          <Reveal key={g.group} delay={gi * 0.05} className="group grid gap-4 rounded-2xl border border-border bg-card px-5 py-6 shadow-[var(--shadow-soft)] md:grid-cols-12 md:px-8 md:py-8">
             <p className="eyebrow text-muted-foreground transition-colors group-hover:text-ember md:col-span-3 md:pt-2">0{gi + 1} — {g.group}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-9">
               {g.items.map((s) => (
@@ -132,10 +144,10 @@ export function Projects() {
     <section id="projects" className="py-28 md:py-40">
       <div className={wrap}><SectionHeading index="03" label="Featured" title="SELECTED WORK" /></div>
       <div ref={ref} className={`${wrap} mt-16`}>
-        <motion.a href={profile.bugzenDemo} data-cursor="view" style={{ clipPath: clip }} className="relative block aspect-[16/10] overflow-hidden rounded-sm md:aspect-[16/8]">
+        <motion.a href={profile.bugzenDemo} data-cursor="view" style={{ clipPath: clip }} className="relative block aspect-[16/10] overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-soft)] md:aspect-[16/8]">
           <motion.img src={bugzenImg} alt="BugZen platform interface showing code editor, AI explanation and leaderboard" loading="lazy" width={1600} height={1008} style={{ y: imgY }} className="absolute inset-0 h-[116%] w-full -translate-y-[8%] object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-          <h3 className="display absolute bottom-4 left-4 text-[17vw] text-foreground md:bottom-8 md:left-8 md:text-[10rem]">BUGZEN</h3>
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/15 to-transparent" />
+          <h3 className="display absolute bottom-4 left-4 text-[17vw] text-primary-foreground md:bottom-8 md:left-8 md:text-[10rem]">BUGZEN</h3>
         </motion.a>
         <div className="mt-12 grid gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -149,7 +161,7 @@ export function Projects() {
           </Reveal>
           <ul className="grid grid-cols-2 gap-x-6 md:col-span-5">
             {features.map((f, i) => (
-              <Reveal key={f} delay={i * 0.03} className="border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <Reveal key={f} delay={i * 0.03} className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground shadow-[var(--shadow-soft)] transition-colors hover:text-primary">
                 <span className="mr-2 font-mono text-ember">{String(i + 1).padStart(2, "0")}</span>{f}
               </Reveal>
             ))}
@@ -157,10 +169,10 @@ export function Projects() {
         </div>
         <div className="mt-32">
           <p className="eyebrow text-muted-foreground">More projects</p>
-          <div className="mt-6 border-t">
+          <div className="mt-6 grid gap-3 md:grid-cols-2">
             {projects.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.1}>
-                <a href={p.demo} data-cursor="view" className="group grid items-center gap-4 border-b py-10 transition-colors hover:border-ember md:grid-cols-12">
+                <a href={p.demo} data-cursor="view" className="group grid items-center gap-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[var(--glow-ember)] md:grid-cols-12 md:p-8">
                   <span className="font-mono text-sm text-ember md:col-span-1">0{i + 2}</span>
                   <h4 className="display text-4xl transition-transform duration-500 group-hover:translate-x-4 group-hover:text-foreground md:col-span-5 md:text-6xl">{p.name}</h4>
                   <div className="md:col-span-5">
@@ -188,18 +200,20 @@ export function Experience() {
       <SectionHeading index="04" label="Journey" title="EXPERIENCE" />
       <ol className="relative mt-16 border-l md:ml-[25%]">
         {items.map((it, i) => (
-          <Reveal key={it.title} delay={i * 0.1} className="relative pb-16 pl-8 md:pl-14">
-            <span className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-ember shadow-[var(--glow-ember)]" />
+          <Reveal key={it.title} delay={i * 0.1} className="relative pb-8 pl-8 md:pl-14">
+            <span className="absolute -left-[5px] top-8 h-[9px] w-[9px] rounded-full bg-ember shadow-[var(--glow-ember)]" />
             <li>
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] md:p-8">
               <p className="eyebrow text-[0.65rem] text-ember">{it.kind} · {it.time}</p>
               <h3 className="display mt-4 text-3xl text-foreground md:text-5xl">{it.title}</h3>
               <p className="mt-2 text-lg text-muted-foreground">{it.org}</p>
               {it.text && <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{it.text}</p>}
+              </div>
             </li>
           </Reveal>
         ))}
       </ol>
-      <Reveal className="mt-20 flex flex-col items-start justify-between gap-10 border-y py-16 md:flex-row md:items-end">
+      <Reveal className="mt-20 flex flex-col items-start justify-between gap-10 rounded-3xl border border-border bg-secondary/70 p-8 shadow-[var(--shadow-soft)] md:flex-row md:items-end md:p-12">
         <div>
           <h3 className="display text-5xl md:text-7xl">WANT TO KNOW MORE?</h3>
           <p className="mt-6 max-w-lg text-lg text-muted-foreground">Explore my complete professional journey, technical skills, projects and experience.</p>
@@ -239,7 +253,7 @@ function Socials() {
       {links.map(({ href, label, Icon }) => (
         <li key={label}>
           <Magnetic>
-            <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={label} className="flex h-14 w-14 items-center justify-center rounded-full border transition-colors hover:border-ember hover:text-ember">
+            <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={label} className="flex h-14 w-14 items-center justify-center rounded-full border border-border transition-colors hover:border-primary hover:text-primary">
               <Icon className="h-5 w-5" />
             </a>
           </Magnetic>
@@ -251,19 +265,21 @@ function Socials() {
 
 export function Footer() {
   return (
-    <footer className={`${wrap} flex flex-col gap-10 border-t py-14 md:flex-row md:items-center md:justify-between`}>
-      <div>
-        <p className="eyebrow font-bold text-foreground">{profile.name}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{profile.role}</p>
-        <p className="mt-6 text-xs text-muted-foreground">© 2026 GOVINTHAN. All rights reserved.</p>
-      </div>
-      <div className="flex items-center gap-6">
+    <footer className="mt-20 bg-foreground text-primary-foreground">
+      <div className={`${wrap} flex flex-col gap-10 py-14 md:flex-row md:items-center md:justify-between`}>
+        <div>
+      <p className="eyebrow font-bold text-primary-foreground">{profile.name}</p>
+        <p className="mt-2 text-sm text-primary-foreground/70">{profile.role}</p>
+        <p className="mt-6 text-xs text-primary-foreground/60">© 2026 GOVINTHAN. All rights reserved.</p>
+        </div>
+        <div className="flex items-center gap-6">
         <Socials />
         <Magnetic>
           <a href="#home" aria-label="Back to top" className="group flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <ArrowUp className="h-5 w-5 transition-transform group-hover:-translate-y-1" />
           </a>
         </Magnetic>
+        </div>
       </div>
     </footer>
   );

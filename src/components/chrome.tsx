@@ -47,8 +47,8 @@ export function Navbar() {
     return () => { obs.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, []);
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-500", scrolled && "bg-background/70 backdrop-blur-xl")}>
-      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
+    <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-500", scrolled && "border-border/70 bg-background/90 shadow-[var(--shadow-soft)]")}>
+      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
         <a href="#home" className="eyebrow text-base font-bold tracking-[0.3em] text-foreground">{profile.short}</a>
         <ul className="hidden gap-8 md:flex">
           {sections.map((s) => (
@@ -59,13 +59,13 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="flex h-14 w-14 items-center justify-center rounded-full border md:hidden">
+        <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-[var(--shadow-soft)] md:hidden">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.6, ease: [0.7, 0, 0.2, 1] }} className="fixed inset-0 top-24 bg-background px-6 md:hidden">
+          <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25, ease: "easeOut" }} className="fixed inset-x-0 bottom-0 top-20 z-[60] overflow-y-auto bg-background px-6 pb-10 backdrop-blur-xl md:hidden">
             <ul className="flex flex-col gap-2 pt-8">
               {sections.map((s, i) => (
                 <motion.li key={s} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
@@ -106,7 +106,7 @@ export function Cursor() {
       <motion.div
         animate={{ width: size, height: size }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className={cn("flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full", mode === "view" ? "bg-primary" : mode === "hover" ? "border border-foreground/60" : "bg-foreground")}
+        className={cn("flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full", mode === "view" ? "bg-brand-gradient" : mode === "hover" ? "border border-primary/60" : "bg-primary")}
       >
         {mode === "view" && <span className="eyebrow text-[0.65rem] tracking-[0.2em] text-primary-foreground">View</span>}
       </motion.div>
