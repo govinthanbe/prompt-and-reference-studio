@@ -61,12 +61,11 @@ export function Hero() {
 
 function Marquee() {
   const words = ["Developer", "Problem Solver", "AI Enthusiast", "Full-Stack", "Product Builder", "Creative Technologist"];
-  const row = [...words, ...words];
   return (
-    <div className="overflow-hidden border-y bg-secondary/55 py-6" aria-hidden>
-      <div className="flex w-max animate-marquee gap-12">
-        {[...row, ...row].map((w, i) => (
-          <span key={i} className="display flex items-center gap-12 text-4xl uppercase md:text-6xl">
+    <div className="border-y bg-secondary/55 px-6 py-6" aria-hidden>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        {words.map((w) => (
+          <span key={w} className="display flex items-center gap-3 text-2xl uppercase md:text-4xl">
             {w}<span className="text-ember">✦</span>
           </span>
         ))}
