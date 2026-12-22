@@ -88,10 +88,6 @@ export function About() {
           </div>
           <Reveal delay={0.2} className="md:col-span-4">
             <h3 className="display text-4xl uppercase text-foreground md:text-5xl">E Govinthan</h3>
-            <div className="relative mt-6 overflow-hidden rounded-3xl border border-border shadow-[var(--glow-ember)]">
-              <img src={portraitImg} alt="Portrait of E Govinthan" loading="lazy" width={944} height={944} className="aspect-square w-full object-cover" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
-            </div>
             <p className="eyebrow mt-10 text-ember">Currently pursuing</p>
             <p className="mt-4 text-xl text-foreground">B.E. Computer Science and Engineering</p>
             <p className="mt-1 text-muted-foreground">VRS College of Engineering and Technology</p>
