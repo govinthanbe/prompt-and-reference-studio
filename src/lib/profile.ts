@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/AjithKumar2809",
   linkedin: "https://www.linkedin.com/in/ajith-kumar-1a3343376",
   resume: "/Ajith_Kumar_Resume.pdf",
-  bugzenDemo: "#", // add BugZen live URL
+  bugzenDemo: "https://bugzenapp.lovable.app/login",
   bugzenRepo: "https://github.com/AjithKumar2809",
 };
 
