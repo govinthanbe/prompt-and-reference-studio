@@ -37,7 +37,7 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.7} className="mt-10 flex flex-col gap-4 sm:flex-row">
             <PillButton href="#projects">Explore My Work <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" /></PillButton>
-            <PillButton href={profile.resume} variant="ghost" download="Ajith_Kumar_Resume.pdf">Download Resume <Download className="h-4 w-4" /></PillButton>
+            <PillButton href={profile.resume} variant="ghost" download="Govinthan_Resume.pdf">Download Resume <Download className="h-4 w-4" /></PillButton>
           </Reveal>
         </motion.div>
         <div className="relative z-0 mx-auto mt-1 w-full max-w-[21rem] md:ml-auto md:mt-0 md:max-w-[27rem]">
@@ -213,7 +213,7 @@ export function Experience() {
           <h3 className="display text-5xl md:text-7xl">WANT TO KNOW MORE?</h3>
           <p className="mt-6 max-w-lg text-lg text-muted-foreground">Explore my complete professional journey, technical skills, projects and experience.</p>
         </div>
-        <PillButton href={profile.resume} download="Ajith_Kumar_Resume.pdf">Download Resume <Download className="h-4 w-4" /></PillButton>
+        <PillButton href={profile.resume} download="Govinthan_Resume.pdf">Download Resume <Download className="h-4 w-4" /></PillButton>
       </Reveal>
     </section>
   );
